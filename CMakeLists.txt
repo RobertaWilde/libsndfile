@@ -267,6 +267,8 @@ add_library (sndfile
 	src/sf_unistd.h
 	src/common.h
 	src/common.c
+	src/timing_sync.h
+	src/timing_sync.c
 	src/file_io.c
 	src/command.c
 	src/pcm.c
@@ -1071,6 +1073,17 @@ if (BUILD_TESTING)
 			$<$<BOOL:${LIBM_REQUIRED}>:m>
 		)
 	add_test (checksum_test checksum_test)
+
+	### timing_sync_test
+
+	add_executable (timing_sync_test
+		tests/timing_sync_test.c
+		src/timing_sync.c
+		)
+	target_include_directories (timing_sync_test PRIVATE
+		${CMAKE_CURRENT_SOURCE_DIR}/src
+		)
+	add_test (timing_sync_test timing_sync_test)
 
 	### scale_clip_test
 

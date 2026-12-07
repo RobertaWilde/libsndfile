@@ -76,6 +76,7 @@ echo "Running end-to-end tests from tests/ directory."
 ./tests/command_test@EXEEXT@ cart
 ./tests/floating_point_test@EXEEXT@
 ./tests/checksum_test@EXEEXT@
+./tests/timing_sync_test@EXEEXT@
 ./tests/scale_clip_test@EXEEXT@
 ./tests/headerless_test@EXEEXT@
 ./tests/rdwr_test@EXEEXT@

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+* New internal `src/timing_sync` module for beat-synchronized playback timing:
+  a per-playback-session ledger recording the monotonic instant, the local
+  wall instant and the accumulated suspend duration, rewritten on every
+  advance. It uses `CLOCK_MONOTONIC` as the master time base, accounts for
+  suspend via `CLOCK_BOOTTIME - CLOCK_MONOTONIC`, keeps monotonic deltas
+  wrap-safe and detects system time jumps, sleep/wake gaps, monotonic clock
+  wraparound and timezone (UTC offset) shifts with threshold-based deviation
+  alarms. The standalone `tests/timing_sync_test.c` covers all four boundary
+  cases and asserts the performance budget of 1000 advances judgment within
+  0.3 ms. The test is wired into both the CMake (`ctest`) and Autotools
+  (`test_wrapper.sh`) builds.
+
 ### Fixed
 
 * Disable autogen rules when autogen cannot be found

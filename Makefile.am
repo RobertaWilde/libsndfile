@@ -69,7 +69,8 @@ src_libsndfile_la_SOURCES = src/sndfile.c src/aiff.c src/au.c src/avr.c src/caf.
 	src/macos.c src/mat4.c src/mat5.c src/nist.c src/paf.c src/pvf.c src/raw.c src/rx2.c src/sd2.c \
 	src/sds.c src/svx.c src/txw.c src/voc.c src/wve.c src/w64.c src/wavlike.c src/wav.c src/xi.c src/mpc2k.c src/rf64.c \
 	src/ogg.c src/ogg.h src/ogg_vorbis.c src/ogg_speex.c src/ogg_pcm.c src/ogg_opus.c src/ogg_vcomment.c src/ogg_vcomment.h \
-	src/common.h src/sfconfig.h src/sfendian.h src/wavlike.h src/sf_unistd.h src/chanmap.h src/mpeg.c
+	src/common.h src/sfconfig.h src/sfendian.h src/wavlike.h src/sf_unistd.h src/chanmap.h src/mpeg.c \
+	src/timing_sync.h src/timing_sync.c
 nodist_src_libsndfile_la_SOURCES = $(nodist_include_HEADERS)
 src_libsndfile_la_LIBADD = src/GSM610/libgsm.la src/G72x/libg72x.la src/ALAC/libalac.la \
 	src/libcommon.la $(EXTERNAL_XIPH_LIBS) -lm $(MPEG_LIBS)
@@ -219,7 +220,7 @@ check_PROGRAMS += tests/sfversion tests/floating_point_test tests/write_read_tes
 	tests/raw_test tests/string_test tests/multi_file_test tests/chunk_test \
 	tests/scale_clip_test tests/win32_test tests/aiff_rw_test tests/virtual_io_test \
 	tests/locale_test tests/win32_ordinal_test tests/ogg_test tests/compression_size_test \
-	tests/checksum_test tests/external_libs_test tests/rdwr_test tests/format_check_test $(CPP_TEST) \
+	tests/checksum_test tests/timing_sync_test tests/external_libs_test tests/rdwr_test tests/format_check_test $(CPP_TEST) \
 	tests/channel_test tests/long_read_write_test tests/stdin_test tests/stdout_test \
 	tests/dither_test tests/fix_this tests/largefile_test tests/benchmark tests/ogg_opus_test \
 	tests/mpeg_test
@@ -377,6 +378,9 @@ tests_cpp_test_LDADD = src/libsndfile.la
 
 tests_checksum_test_SOURCES = tests/checksum_test.c tests/utils.c tests/utils.h
 tests_checksum_test_LDADD = src/libsndfile.la
+
+tests_timing_sync_test_SOURCES = tests/timing_sync_test.c src/timing_sync.c
+tests_timing_sync_test_CPPFLAGS = -I$(top_srcdir)/src
 
 tests_mpeg_test_SOURCES = tests/mpeg_test.c tests/utils.c tests/utils.h
 tests_mpeg_test_LDADD = src/libsndfile.la
