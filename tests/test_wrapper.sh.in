@@ -84,6 +84,10 @@ echo "Running end-to-end tests from tests/ directory."
 ./tests/external_libs_test@EXEEXT@
 ./tests/format_check_test@EXEEXT@
 ./tests/channel_test@EXEEXT@
+./tests/channel_audit_test@EXEEXT@
+./tests/channel_audit_bench@EXEEXT@
+"${PYTHON}" "${ABS_TOP_SRCDIR}/tests/test-sndfile-channel-check.py" \
+	"./programs/sndfile-channel-check@EXEEXT@"
 
 # The w64 G++ compiler requires an extra runtime DLL which we don't have,
 # so skip this test.

@@ -553,6 +553,23 @@ if (BUILD_PROGRAMS)
 			$<$<BOOL:${LIBM_REQUIRED}>:m>
 		)
 
+# sndfile-channel-check
+
+	add_executable (sndfile-channel-check
+		programs/sndfile-channel-check.c
+		src/channel_audit.c
+		src/channel_audit.h
+		)
+	target_include_directories (sndfile-channel-check
+		PRIVATE
+			src
+		)
+	target_link_libraries (sndfile-channel-check
+		PRIVATE
+			sndfile
+			$<$<BOOL:${LIBM_REQUIRED}>:m>
+		)
+
 # sndfile-play
 
 	add_executable (sndfile-play
@@ -678,6 +695,7 @@ if (BUILD_PROGRAMS)
 
 	set (SNDFILE_PROGRAM_TARGETS
 		sndfile-info
+		sndfile-channel-check
 		sndfile-play
 		sndfile-convert
 		sndfile-cmp
@@ -880,6 +898,7 @@ if (INSTALL_MANPAGES)
 
 	set (man_MANS
 		man/sndfile-info.1
+			man/sndfile-channel-check.1
 		man/sndfile-play.1
 		man/sndfile-convert.1
 		man/sndfile-cmp.1
@@ -900,6 +919,7 @@ set (dist_doc_DATA
 	docs/print.css
 	docs/api.md
 	docs/command.md
+	docs/channel_audit.md
 	docs/bugs.md
 	docs/formats.md
 	docs/sndfile_info.md
@@ -978,6 +998,52 @@ if (BUILD_TESTING)
 		target_compile_definitions (test_main PRIVATE _USE_MATH_DEFINES)
 	endif ()
 	add_test (test_main test_main)
+
+	### channel_audit_test
+
+	add_executable (channel_audit_test
+		tests/channel_audit_test.c
+		src/channel_audit.c
+		src/channel_audit.h
+		)
+	target_include_directories (channel_audit_test
+		PRIVATE
+			src
+		)
+	target_link_libraries (channel_audit_test
+		PRIVATE
+			sndfile
+			$<$<BOOL:${LIBM_REQUIRED}>:m>
+		)
+	add_test (channel_audit_test channel_audit_test)
+
+	### channel_audit_bench
+
+	add_executable (channel_audit_bench
+		tests/channel_audit_bench.c
+		src/channel_audit.c
+		src/channel_audit.h
+		)
+	target_include_directories (channel_audit_bench
+		PRIVATE
+			src
+		)
+	target_link_libraries (channel_audit_bench
+		PRIVATE
+			sndfile
+			$<$<BOOL:${LIBM_REQUIRED}>:m>
+		)
+	add_test (channel_audit_bench channel_audit_bench)
+
+	find_program (PYTHON3_EXECUTABLE NAMES python3 python)
+	if (PYTHON3_EXECUTABLE AND TARGET sndfile-channel-check)
+		add_test (NAME channel_audit_cli_py
+			COMMAND
+				${PYTHON3_EXECUTABLE}
+				${CMAKE_CURRENT_SOURCE_DIR}/tests/test-sndfile-channel-check.py
+				$<TARGET_FILE:sndfile-channel-check>
+			)
+	endif ()
 
 	### sfversion_test
 

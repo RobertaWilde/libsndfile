@@ -165,7 +165,7 @@ AUTOHEADER=echo
 
 if FULL_SUITE
 dist_doc_DATA = docs/index.md docs/libsndfile.jpg docs/libsndfile.css docs/print.css docs/api.md \
-	docs/command.md docs/bugs.md docs/formats.md docs/sndfile_info.md docs/new_file_type_howto.md \
+	docs/command.md docs/channel_audit.md docs/bugs.md docs/formats.md docs/sndfile_info.md docs/new_file_type_howto.md \
 	docs/win32.md docs/FAQ.md docs/lists.md docs/embedded_files.md docs/octave.md \
 	docs/tutorial.md
 endif
@@ -221,7 +221,7 @@ check_PROGRAMS += tests/sfversion tests/floating_point_test tests/write_read_tes
 	tests/locale_test tests/win32_ordinal_test tests/ogg_test tests/compression_size_test \
 	tests/checksum_test tests/external_libs_test tests/rdwr_test tests/format_check_test $(CPP_TEST) \
 	tests/channel_test tests/long_read_write_test tests/stdin_test tests/stdout_test \
-	tests/dither_test tests/fix_this tests/largefile_test tests/benchmark tests/ogg_opus_test \
+	tests/channel_audit_test tests/channel_audit_bench tests/dither_test tests/fix_this tests/largefile_test tests/benchmark tests/ogg_opus_test \
 	tests/mpeg_test
 
 BUILT_SOURCES += \
@@ -369,6 +369,16 @@ tests_format_check_test_LDADD = src/libsndfile.la
 tests_channel_test_SOURCES = tests/channel_test.c tests/utils.c tests/utils.h
 tests_channel_test_LDADD = src/libsndfile.la
 
+tests_channel_audit_test_SOURCES = tests/channel_audit_test.c \
+	src/channel_audit.c src/channel_audit.h
+tests_channel_audit_test_LDADD = src/libsndfile.la -lm
+
+tests_channel_audit_bench_SOURCES = tests/channel_audit_bench.c \
+	src/channel_audit.c src/channel_audit.h
+tests_channel_audit_bench_LDADD = src/libsndfile.la -lm
+
+EXTRA_DIST += tests/test-sndfile-channel-check.py
+
 tests_long_read_write_test_SOURCES = tests/long_read_write_test.c tests/utils.c tests/utils.h tests/dft_cmp.h
 tests_long_read_write_test_LDADD = src/libsndfile.la
 
@@ -433,7 +443,8 @@ endif
 if FULL_SUITE
 dist_man_MANS = man/sndfile-info.1 man/sndfile-play.1 man/sndfile-convert.1 man/sndfile-cmp.1 \
 	man/sndfile-metadata-get.1 man/sndfile-metadata-set.1 man/sndfile-concat.1 \
-	man/sndfile-interleave.1 man/sndfile-deinterleave.1 man/sndfile-salvage.1
+	man/sndfile-interleave.1 man/sndfile-deinterleave.1 man/sndfile-salvage.1 \
+	man/sndfile-channel-check.1
 
 # Same manpage for both programs.
 man/sndfile-metadata-set.1: man/sndfile-metadata-get.1
@@ -495,7 +506,8 @@ ossfuzz_libstandaloneengine_la_CXXFLAGS = $(AM_CXXFLAGS)
 
 bin_PROGRAMS = programs/sndfile-info programs/sndfile-play programs/sndfile-convert programs/sndfile-cmp \
 	programs/sndfile-metadata-set programs/sndfile-metadata-get programs/sndfile-interleave \
-	programs/sndfile-deinterleave programs/sndfile-concat programs/sndfile-salvage
+	programs/sndfile-deinterleave programs/sndfile-concat programs/sndfile-salvage \
+	programs/sndfile-channel-check
 endif
 
 # required by test-sndfile-metadata-set.py
@@ -505,6 +517,10 @@ EXTRA_DIST += programs/test-sndfile-metadata-set.py
 
 programs_sndfile_info_SOURCES = programs/sndfile-info.c programs/common.c programs/common.h
 programs_sndfile_info_LDADD = src/libsndfile.la
+
+programs_sndfile_channel_check_SOURCES = programs/sndfile-channel-check.c \
+	src/channel_audit.c src/channel_audit.h
+programs_sndfile_channel_check_LDADD = src/libsndfile.la -lm
 
 programs_sndfile_play_SOURCES = programs/sndfile-play.c programs/common.c programs/common.h
 programs_sndfile_play_LDADD = src/libsndfile.la $(OS_SPECIFIC_LINKS) $(ALSA_LIBS) $(SNDIO_LIBS)

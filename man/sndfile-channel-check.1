@@ -1,0 +1,88 @@
+.Dd December 9, 2026
+.Dt SNDFILE-CHANNEL-CHECK 1
+.Os
+.Sh NAME
+.Nm sndfile-channel-check
+.Nd detect stereo polarity reversal and channel-order errors
+.Sh SYNOPSIS
+.Nm
+.Op Fl -text
+.Op Fl -json
+.Op Fl -csv
+.Op Fl -reference Ar file
+.Op Fl -max-frames Ar count
+.Op Fl -stride Ar count
+.Op Fl -strict-review
+.Ar file ...
+.Sh DESCRIPTION
+.Nm
+decodes one or more audio files through libsndfile and audits the selected
+left and right channels. The detector only reports a reversal when the decoded
+samples contain a strong invariant or when a known-correct reference proves
+the channel mapping. Ordinary stereo material whose left and right content is
+different is reported as
+.Cm INCONCLUSIVE
+unless a reference is supplied; swapping two arbitrary stereo channels is
+otherwise statistically symmetric and cannot be identified with zero false
+positives from the pair alone.
+.Pp
+The following options are recognized:
+.Bl -tag -compact -width Fl -max-frames
+.It Fl -text
+Print a human-readable report. This is the default output format.
+.It Fl -json
+Print one JSON object per input file as JSON Lines.
+.It Fl -csv
+Print a CSV report with a header row.
+.It Fl -reference Ar file
+Compare candidate channel correlations with a known-correct reference file of
+the same sample rate and channel count. A decisive forward or swapped mapping
+produces
+.Cm OK
+or
+.Cm CHANNEL_SWAPPED .
+.It Fl -max-frames Ar count
+Scan at most
+.Ar count
+frames from each file. Zero means the whole file.
+.It Fl -stride Ar count
+Evaluate every
+.Ar count Ns th
+frame in the statistic scan. Zero selects adaptive sampling for long files.
+.It Fl -strict-review
+Return exit status 3 when a file is inconclusive, silent, or not stereo.
+.It Fl -help
+Show usage information.
+.It Fl -version
+Show the libsndfile version.
+.El
+.Sh EXIT STATUS
+.Bl -tag -width indent
+.It 0
+No confirmed polarity or channel-order defect was found.
+.It 1
+A usage error or file decode/audit failure occurred.
+.It 2
+At least one file has a confirmed polarity reversal or channel swap.
+.It 3
+Review is required and
+.Fl -strict-review
+was specified.
+.El
+.Sh EXAMPLES
+Audit a batch and print JSON Lines:
+.Pp
+.Dl sndfile-channel-check --json field-recording.wav batch/*.wav
+.Pp
+Compare takes against a known-correct reference:
+.Pp
+.Dl sndfile-channel-check --reference known-good.wav take-001.wav take-002.wav
+.Pp
+Write a CSV report:
+.Pp
+.Dl sndfile-channel-check --csv batch/*.wav > channel-report.csv
+.Sh SEE ALSO
+.Xr sndfile-info 1 ,
+.Xr sndfile-convert 1
+.Sh AUTHORS
+The libsndfile contributors.

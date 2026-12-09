@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid74574",
+  "B": "/home/dev/feedback/uid74574",
+  "sha": "127289921af85af1055ac1b400600546072c676d",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "libsndfile",
+    "repo": "libsndfile",
+    "sha": "127289921af85af1055ac1b400600546072c676d"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "libsndfile",
+    "cloneUrl": "https://github.com/RobertaWilde/libsndfile.git"
+  },
+  "at": "2026-12-09T06:22:43.123Z"
+}

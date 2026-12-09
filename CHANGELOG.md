@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+* Add `sndfile-channel-check` for conservative stereo polarity reversal and
+  reference-proven left/right swap detection, with text, JSON Lines and CSV
+  batch output, deterministic tests, an end-to-end CLI test, and a 1.05x
+  overhead benchmark.
+
 ### Fixed
 
 * Disable autogen rules when autogen cannot be found
